@@ -80,10 +80,10 @@ def test(model, loader, loss_fn):
 loss_fn = nn.CrossEntropyLoss()
 optimizer = torch.optim.SGD(nn_model.parameters(), lr=0.001)
 
-for i in range(40):
+for i in range(30):
     train(nn_model, train_loader, loss_fn, optimizer, i)
     test(nn_model, test_loader, loss_fn)
 
-torch.save(nn_model, "model.pth")
-torch.save(nn_model.state_dict(), "model_weights.pt")
+torch.save(nn_model, "model.pt")
+torch.save(nn_model.state_dict(), "model_weights.pth")
 

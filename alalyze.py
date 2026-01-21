@@ -11,6 +11,11 @@ test_data = datasets.FashionMNIST(
     transform=transforms.ToTensor()
 )
 
+classes = [
+    "Футболка/топ", "Брюки", "Свитер", "Платье", "Пальто",
+    "Сандалии", "Рубашка", "Кроссовки", "Сумка", "Ботинки",
+]
+
 weights = torch.load("model_weights.pt")
 model = Model()
 
@@ -30,10 +35,10 @@ for i in range(1, cols * rows + 1):
         pred_index = output.argmax(1).item()
         figure.add_subplot(rows, cols, i)
         plt.imshow(img, cmap="gray")
-        plt.title(f"{pred_index}", color="g" if pred_index == label else "r")
+        plt.title(f"{classes[pred_index]}\n{classes[label]}", color="g" if pred_index == label else "r")
 
     plt.axis('off')
-
+plt.tight_layout()
 plt.show()
 
 
